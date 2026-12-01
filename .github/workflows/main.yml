@@ -1,7 +1,7 @@
 name: compa-datos
 on:
   schedule:
-    - cron: '7 * * * *'
+    - cron: '7,37 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,7 +13,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: cp data/compa.json /tmp/prev.json 2>/dev/null || true
       - run: python collector.py
+      - run: python add_history.py /tmp/prev.json data/compa.json
       - run: |
           git config user.name "compa-bot"
           git config user.email "bot@users.noreply.github.com"
